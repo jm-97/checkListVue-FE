@@ -9,8 +9,8 @@ const store = projectStore()
 function remove(id: string) {
   store.removeProjectOverall(id);
 }
-function archive(project:ProjectDTO, toArchive: boolean) {
-  store.updateArchivationProject({...project, archived: toArchive});
+function archive(project: ProjectDTO, toArchive: boolean) {
+  store.updateArchivationProject({ ...project, archived: toArchive });
 }
 onMounted(() => {
   store.getProjectOverall()
@@ -23,9 +23,10 @@ onMounted(() => {
     <div v-if="store.isLoading" class="overlay">
       <ProgressSpinner style="width:60px;height:60px" strokeWidth="4" animationDuration=".8s" />
     </div>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+    
 
     <div class="wrapper">
+      <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
       <h1>List of projets:</h1>
       <ul>
         <li>
@@ -56,16 +57,11 @@ onMounted(() => {
               </span>
               <i class="pi pi-inbox myIcon safe" @click.stop="archive(project, false)"></i>
               <i class="pi pi-trash myIcon danger" @click.stop="remove(project.id)"></i>
-              
-              
             </div>
           </RouterLink>
         </li>
-        
       </ul>
     </div>
-
-    
   </header>
 
   <RouterView />
@@ -132,7 +128,8 @@ li a:hover {
 .hidden-projects {
   display: none;
 }
-ul.archived-projects:hover .hidden-projects{
+
+ul.archived-projects:hover .hidden-projects {
   display: block;
 }
 
@@ -168,7 +165,6 @@ ul.archived-projects:hover .hidden-projects{
   background-color: #41B883;
 }
 
-
 .link {
   flex: 1;
   text-decoration: none;
@@ -184,6 +180,7 @@ ul.archived-projects:hover .hidden-projects{
 .myIcon:hover.danger {
   color: red;
 }
+
 .myIcon:hover.safe {
   color: green;
 }
@@ -200,7 +197,7 @@ ul.archived-projects:hover .hidden-projects{
   }
 
   .logo {
-    margin: 0 2rem 0 0;
+    margin: 1 2rem 0 0;
   }
 
   header .wrapper {

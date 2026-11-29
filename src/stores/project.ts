@@ -29,20 +29,17 @@ export const projectStore = defineStore('projects', {
   getters: {
     isLoading: (state) => state.loadingCount > 0,
     getProjectById: (state: State) => {
-      return (id: string) => state.projects.find((project) => project.projectId === id)
+      return (id: string):ProjectDTO => (state.projects.find((project) => project.projectId === id))!;
     },
-    getProjects: (state:State) => {
+    getProjects: (state:State):ProjectDTO[] => {
       return state.projects.filter((project) => !project.archived)
     },
-    getArchivedProjects: (state:State) => {
+    getArchivedProjects: (state:State):ProjectDTO[] => {
       return state.projects.filter((project) => project.archived)
     },
   },
   actions: {
-    removeProject(id: string) {
-      this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === id), 1)
-    },
-    async getProjectDetails(id: string) {
+    async getProjectDetails(id: string):Promise<void> {
       this.startLoading()
       try {
         const data = await getPJDetails(id)
@@ -53,7 +50,7 @@ export const projectStore = defineStore('projects', {
         this.stopLoading()
       }
     },
-    async getTemplateDetails() {
+    async getTemplateDetails():Promise<void> {
       this.startLoading()
       try {
         const data = await getTemplate()
@@ -64,17 +61,11 @@ export const projectStore = defineStore('projects', {
         this.stopLoading()
       }
     },
-    logError(error: any) {
-      console.log(error)
-    },
     getStatiOverall(): void {
       const data = getStatiOverall()
-      this.getStatiSuccess(data)
-    },
-    getStatiSuccess(data: Stato[]): void {
       this.stato = data;
     },
-    async putActivityStatus(activity: ActivityUpdate) {
+    async putActivityStatus(activity: ActivityUpdate):Promise<void> {
       this.startLoading()
       try {
         const data = await putActivity(activity)
@@ -84,7 +75,7 @@ export const projectStore = defineStore('projects', {
         this.stopLoading()
       }
     },
-    async putActivityText(text: TextUpdate) {
+    async putActivityText(text: TextUpdate):Promise<void> {
       this.startLoading()
       try {
         const data = await putText(text)
@@ -100,7 +91,7 @@ export const projectStore = defineStore('projects', {
     putCurrentTemplate(payload: Environment[]) {
       this.currentProjectDetails.environments = payload;
     },
-    async getProjectOverall() {
+    async getProjectOverall():Promise<void> {
       this.startLoading()
       try {
         const data: ProjectDTO[] = await getProjectsOverall();
@@ -111,7 +102,7 @@ export const projectStore = defineStore('projects', {
         this.stopLoading()
       }
     },
-    async createProjectOverall(pj: ProjectCreationDTO) {
+    async createProjectOverall(pj: ProjectCreationDTO):Promise<void> {
       this.startLoading()
       try {
         const data: ProjectDTO = await createProject(pj);
@@ -122,24 +113,24 @@ export const projectStore = defineStore('projects', {
         this.stopLoading()
       }
     },
-    startLoading() {
+    startLoading():void {
       this.loadingCount++
     },
-    stopLoading() {
+    stopLoading():void {
       this.loadingCount--
     },
-    async removeProjectOverall(id: string) {
+    async removeProjectOverall(id: string):Promise<void> {
       this.startLoading()
       try {
         const data: Project = await deleteProjectById(id);
-        this.removeProject(id);
+        this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === id), 1)
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
         this.stopLoading()
       }
     },
-    async updateArchivationProject(project: ProjectDTO) {
+    async updateArchivationProject(project: ProjectDTO):Promise<void> {
       this.startLoading()
       try {
         const data: ProjectDTO = await archiveProjectById(project);
