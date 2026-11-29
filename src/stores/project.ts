@@ -9,16 +9,19 @@ export const projectStore = defineStore('projects', {
 
   state: (): State => ({
     projects: [],
+    archivedProjects: [],
     currentProjectDetails: {
       id: "",
       projectId: "",
       name: "",
+      archived: false,
       environments: []
     },
     currentTemplate: {
       id: "",
       projectId: "",
       name: "",
+      archived: false,
       environments: []
     },
     stato: [],
@@ -105,7 +108,8 @@ export const projectStore = defineStore('projects', {
       this.startLoading()
       try {
         const data: ProjectDTO[] = await getProjectsOverall();
-        this.projects = data;
+        this.projects = data.filter(project => !project.archived);
+        this.archivedProjects = data.filter(project => project.archived);
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {

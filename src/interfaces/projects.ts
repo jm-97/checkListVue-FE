@@ -5,9 +5,10 @@ export interface RootInterface {
   projects: Project[];
 }
 export interface ProjectDTO {
-  id: string,
+  id: string;
   projectId: string;
-  name: string
+  name: string;
+  archived: boolean;
 }
 export interface ProjectCreationDTO extends ProjectDTO {
   version: string;

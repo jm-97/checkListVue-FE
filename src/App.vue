@@ -40,7 +40,28 @@ onMounted(() => {
           </RouterLink>
         </li>
       </ul>
+
+      <ul class="archived-projects">
+        <li>
+          <a>Archived Projects:</a>
+        </li>
+        <li class="hidden-projects" v-for="project in store.archivedProjects" :key="project.projectId">
+          <RouterLink :to="project.id" custom v-slot="{ navigate, isActive }">
+            <div class="row" :class="{ active: isActive }" @click="navigate">
+              <span class="link">
+                {{ project.projectId }} {{ project.name }}
+              </span>
+
+              <i class="pi pi-trash delete-icon" @click.stop="remove(project.id)">
+              </i>
+            </div>
+          </RouterLink>
+        </li>
+        
+      </ul>
     </div>
+
+    
   </header>
 
   <RouterView />
@@ -102,6 +123,13 @@ li a {
 li a:hover {
   background-color: #555555;
   color: white;
+}
+
+.hidden-projects {
+  display: none;
+}
+ul.archived-projects:hover .hidden-projects{
+  display: block;
 }
 
 .overlay {

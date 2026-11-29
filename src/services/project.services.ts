@@ -59,7 +59,7 @@ export const getStatiOverall = (): Stato[] => STATI;
 
 export async function getProjectsOverall(): Promise<ProjectDTO[]> {
   const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,projectId,name&projectId=neq.TEMPLATE`,
+    `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,projectId,name,archived&projectId=neq.TEMPLATE`,
     { headers }
   )
   const payload = await res.json()
