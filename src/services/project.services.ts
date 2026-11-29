@@ -150,6 +150,24 @@ export async function deleteProjectById(id: string): Promise<Project> {
   return data.body
 }
 
+export async function archiveProjectById(project: ProjectDTO): Promise<ProjectDTO> {
+  const init: RequestInit = {
+    method: "PATCH",
+    headers: { ...headers, "Prefer": "return=representation" },
+    body: JSON.stringify({
+      archived: project.archived
+    })
+  }
+
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${project.id}`,
+    init
+  )
+
+  if (!res.ok) throw new Error("Errore API")
+  return project
+}
+
 function validateResponse(res: Response, payload: any):void{ 
     if (!res.ok || !payload) throw new Error(`Errore con l'API ${res.url} - ${res.status} - ${res.statusText}`)
 

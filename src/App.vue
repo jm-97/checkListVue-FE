@@ -4,9 +4,13 @@ import { RouterLink, RouterView } from 'vue-router'
 import { projectStore } from './stores/project'
 import { onMounted } from 'vue';
 import { ToastContainer } from "vue-toastflow";
+import type { ProjectDTO } from './interfaces/projects';
 const store = projectStore()
 function remove(id: string) {
   store.removeProjectOverall(id);
+}
+function archive(project:ProjectDTO, toArchive: boolean) {
+  store.updateArchivationProject({...project, archived: toArchive});
 }
 onMounted(() => {
   store.getProjectOverall()
@@ -33,7 +37,7 @@ onMounted(() => {
               <span class="link">
                 {{ project.projectId }} {{ project.name }}
               </span>
-              <i class="pi pi-box myIcon danger" @click.stop="remove(project.id)"></i>
+              <i class="pi pi-box myIcon danger" @click.stop="archive(project, true)"></i>
               <i class="pi pi-trash myIcon danger" @click.stop="remove(project.id)"></i>
             </div>
           </RouterLink>
@@ -50,7 +54,7 @@ onMounted(() => {
               <span class="link">
                 {{ project.projectId }} {{ project.name }}
               </span>
-              <i class="pi pi-inbox myIcon safe" @click.stop="remove(project.id)"></i>
+              <i class="pi pi-inbox myIcon safe" @click.stop="archive(project, false)"></i>
               <i class="pi pi-trash myIcon danger" @click.stop="remove(project.id)"></i>
               
               

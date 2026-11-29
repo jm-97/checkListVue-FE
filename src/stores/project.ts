@@ -2,7 +2,7 @@
 import { defineStore } from 'pinia'
 import type { ActivityUpdate, Environment, Project, ProjectCreationDTO, ProjectDTO, TextUpdate } from '@/interfaces/projects'
 import type { State } from '@/interfaces/state'
-import { createProject, deleteProjectById, getPJDetails, getProjectsOverall, getStatiOverall, getTemplate, putActivity, putText } from '@/services/project.services'
+import { archiveProjectById, createProject, deleteProjectById, getPJDetails, getProjectsOverall, getStatiOverall, getTemplate, putActivity, putText } from '@/services/project.services'
 import type { Stato } from '@/interfaces/stati'
 import { toast } from "vue-toastflow";
 export const projectStore = defineStore('projects', {
@@ -39,6 +39,16 @@ export const projectStore = defineStore('projects', {
     },
     removeProject(id: string) {
       this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === id), 1)
+    },
+    archiveProject(project: ProjectDTO) {
+
+      if(project.archived) {
+        this.archivedProjects.push(project)
+        this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === project.id), 1)
+      } else {
+        this.projects.push(project)
+        this.archivedProjects.splice(this.archivedProjects.findIndex(projectStored => projectStored.id === project.id), 1)
+      }
     },
     getProjectSuccess(data: Project) {
       this.currentProjectDetails = data!;
@@ -138,6 +148,17 @@ export const projectStore = defineStore('projects', {
       try {
         const data: Project = await deleteProjectById(id);
         this.removeProject(id);
+      } catch (err: any) {
+        toast.error({ title: "Error", description: err.message });
+      } finally {
+        this.stopLoading()
+      }
+    },
+    async updateArchivationProject(project: ProjectDTO) {
+      this.startLoading()
+      try {
+        const data: ProjectDTO = await archiveProjectById(project);
+        this.archiveProject(data);
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
