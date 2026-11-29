@@ -17,7 +17,7 @@ const stati = store.stato;
 
 function submit() {
   let id = crypto.randomUUID();
-  emit('newProject', { id, projectId: projectId.value, name: name.value, version: version.value })
+  emit('newProject', { id, projectId: projectId.value, name: name.value, version: version.value, archived: false })
 }
 </script>
 

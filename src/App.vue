@@ -33,9 +33,8 @@ onMounted(() => {
               <span class="link">
                 {{ project.projectId }} {{ project.name }}
               </span>
-
-              <i class="pi pi-trash delete-icon" @click.stop="remove(project.id)">
-              </i>
+              <i class="pi pi-box myIcon danger" @click.stop="remove(project.id)"></i>
+              <i class="pi pi-trash myIcon danger" @click.stop="remove(project.id)"></i>
             </div>
           </RouterLink>
         </li>
@@ -51,9 +50,10 @@ onMounted(() => {
               <span class="link">
                 {{ project.projectId }} {{ project.name }}
               </span>
-
-              <i class="pi pi-trash delete-icon" @click.stop="remove(project.id)">
-              </i>
+              <i class="pi pi-inbox myIcon safe" @click.stop="remove(project.id)"></i>
+              <i class="pi pi-trash myIcon danger" @click.stop="remove(project.id)"></i>
+              
+              
             </div>
           </RouterLink>
         </li>
@@ -171,17 +171,20 @@ ul.archived-projects:hover .hidden-projects{
   color: inherit;
 }
 
-.delete-icon {
+.myIcon {
   margin-left: 10px;
   color: inherit;
   opacity: 0.7;
 }
 
-.delete-icon:hover {
+.myIcon:hover.danger {
   color: red;
 }
+.myIcon:hover.safe {
+  color: green;
+}
 
-.row:hover .delete-icon {
+.row:hover .myIcon {
   opacity: 1;
 }
 

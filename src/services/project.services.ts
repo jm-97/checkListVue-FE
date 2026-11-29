@@ -117,7 +117,8 @@ export async function createProject(project: ProjectCreationDTO): Promise<Projec
       "p_id": project.id,
       "p_project": project.projectId,
       "p_name": project.name,
-      "p_version": project.version
+      "p_version": project.version,
+      "p_archived": project.archived,
     })
   }
 
@@ -129,7 +130,7 @@ export async function createProject(project: ProjectCreationDTO): Promise<Projec
   if (!res.ok) throw new Error("Errore API")
 
   const data = await res;
-  return { id: project.id, name: project.name, projectId: project.projectId }
+  return { id: project.id, name: project.name, projectId: project.projectId , archived: project.archived}
 }
 
 export async function deleteProjectById(id: string): Promise<Project> {
