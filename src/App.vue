@@ -44,7 +44,7 @@ onMounted(() => {
         </li>
       </ul>
 
-      <ul class="archived-projects">
+      <ul class="archived-projects" v-if="store.archivedProjects.length">
         <li>
           <a>Archived Projects:</a>
         </li>
