@@ -9,7 +9,6 @@ export const projectStore = defineStore('projects', {
 
   state: (): State => ({
     projects: [],
-    archivedProjects: [],
     currentProjectDetails: {
       id: "",
       projectId: "",
@@ -32,6 +31,12 @@ export const projectStore = defineStore('projects', {
     getProjectById: (state: State) => {
       return (id: string) => state.projects.find((project) => project.projectId === id)
     },
+    getProjects: (state:State) => {
+      return state.projects.filter((project) => !project.archived)
+    },
+    getArchivedProjects: (state:State) => {
+      return state.projects.filter((project) => project.archived)
+    },
   },
   actions: {
     addProject(project: ProjectDTO) {
@@ -40,15 +45,8 @@ export const projectStore = defineStore('projects', {
     removeProject(id: string) {
       this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === id), 1)
     },
-    archiveProject(project: ProjectDTO) {
-
-      if(project.archived) {
-        this.archivedProjects.push(project)
-        this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === project.id), 1)
-      } else {
-        this.projects.push(project)
-        this.archivedProjects.splice(this.archivedProjects.findIndex(projectStored => projectStored.id === project.id), 1)
-      }
+    archiveProject(pj: ProjectDTO) {
+      this.projects[this.projects.findIndex(projectStored => projectStored.id === pj.id)]!.archived = pj.archived;
     },
     getProjectSuccess(data: Project) {
       this.currentProjectDetails = data!;
@@ -118,8 +116,7 @@ export const projectStore = defineStore('projects', {
       this.startLoading()
       try {
         const data: ProjectDTO[] = await getProjectsOverall();
-        this.projects = data.filter(project => !project.archived);
-        this.archivedProjects = data.filter(project => project.archived);
+        this.projects = data
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {

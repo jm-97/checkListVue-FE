@@ -31,7 +31,7 @@ onMounted(() => {
         <li>
           <RouterLink to="/create">Create a new Project</RouterLink>
         </li>
-        <li v-for="project in store.projects" :key="project.projectId">
+        <li v-for="project in store.getProjects" :key="project.projectId">
           <RouterLink :to="project.id" custom v-slot="{ navigate, isActive }">
             <div class="row" :class="{ active: isActive }" @click="navigate">
               <span class="link">
@@ -44,11 +44,11 @@ onMounted(() => {
         </li>
       </ul>
 
-      <ul class="archived-projects" v-if="store.archivedProjects.length">
+      <ul class="archived-projects" v-if="store.getArchivedProjects.length">
         <li>
           <a>Archived Projects:</a>
         </li>
-        <li class="hidden-projects" v-for="project in store.archivedProjects" :key="project.projectId">
+        <li class="hidden-projects" v-for="project in store.getArchivedProjects" :key="project.projectId">
           <RouterLink :to="project.id" custom v-slot="{ navigate, isActive }">
             <div class="row" :class="{ active: isActive }" @click="navigate">
               <span class="link">
