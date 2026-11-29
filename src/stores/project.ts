@@ -39,26 +39,14 @@ export const projectStore = defineStore('projects', {
     },
   },
   actions: {
-    addProject(project: ProjectDTO) {
-      this.projects.push(project)
-    },
     removeProject(id: string) {
       this.projects.splice(this.projects.findIndex(projectStored => projectStored.id === id), 1)
-    },
-    archiveProject(pj: ProjectDTO) {
-      this.projects[this.projects.findIndex(projectStored => projectStored.id === pj.id)]!.archived = pj.archived;
-    },
-    getProjectSuccess(data: Project) {
-      this.currentProjectDetails = data!;
-    },
-    getTemplateDetailsSuccess(data: Project) {
-      this.currentTemplate = data!;
     },
     async getProjectDetails(id: string) {
       this.startLoading()
       try {
         const data = await getPJDetails(id)
-        this.getProjectSuccess(data)
+        this.currentProjectDetails = data!;
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
@@ -69,7 +57,7 @@ export const projectStore = defineStore('projects', {
       this.startLoading()
       try {
         const data = await getTemplate()
-        this.getTemplateDetailsSuccess(data)
+        this.currentTemplate = data!;
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
@@ -127,7 +115,7 @@ export const projectStore = defineStore('projects', {
       this.startLoading()
       try {
         const data: ProjectDTO = await createProject(pj);
-        this.addProject(data);
+        this.projects.push(data)
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
@@ -155,7 +143,7 @@ export const projectStore = defineStore('projects', {
       this.startLoading()
       try {
         const data: ProjectDTO = await archiveProjectById(project);
-        this.archiveProject(data);
+        this.projects[this.projects.findIndex(projectStored => projectStored.id === data.id)]!.archived = data.archived;
       } catch (err: any) {
         toast.error({ title: "Error", description: err.message });
       } finally {
